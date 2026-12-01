@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholarly Coach | Intelligent Research and Impactful Publishing</title>
+  <meta name="description" content="Scholarly Coach — Intelligent Research and Impactful Publishing. Empowering PhD scholars, DBA candidates, master's researchers, and faculty with 1-on-1 dissertation coaching, scholarly editing, ethical AI workflows, and publication support." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-scholarly fixed-top" aria-label="Primary Navigation">
+    <div class="container">
+      <a class="navbar-brand brand-lockup text-decoration-none" href="#top">
+        <img src="assets/sc-monogram.svg" alt="Scholarly Coach interlocking monogram" width="28" height="36" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div>
+          <span class="brand-wordmark">Scholarly Coach</span>
+          <span class="brand-sub">Intelligent Research &amp; Impactful Publishing</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Theme" title="Switch Theme">
+          <i class="bi bi-sun-fill" id="themeIcon"></i>
+        </button>
+        <a href="#contact" class="btn btn-tech-primary btn-sm d-none d-sm-inline-flex align-items-center gap-2 px-3 py-2">
+          <span>Book Consultation</span>
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#framework">AI Workflow</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diagnostic">Readiness Lab</a></li>
+          <li class="nav-item"><a class="nav-link" href="#toolkits">Courses &amp; Kits</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="top" class="hero-section">
+    <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="eyebrow-pill mb-3">
+            <span class="pulse-dot"></span>
+            <span>Research &bull; Publishing &bull; Doctoral Mentorship</span>
+          </div>
+          <h1 class="hero-title mb-3">
+            Intelligent Research.<br /><span class="text-gradient">Impactful Publishing.</span>
+          </h1>
+          <p class="lead text-secondary-custom mb-4">
+            Scholarly Coach blends 1-on-1 PhD mentorship, rigorous scholarly editing, and responsible AI research pipelines—helping doctoral candidates, master&rsquo;s scholars, and faculty publish faster without compromising academic integrity.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#contact" class="btn btn-tech-primary d-inline-flex align-items-center gap-2">
+              <i class="bi bi-calendar2-check"></i>
+              <span>Schedule 1-on-1 Strategy Call</span>
+            </a>
+            <a href="#diagnostic" class="btn btn-tech-outline d-inline-flex align-items-center gap-2">
+              <i class="bi bi-cpu"></i>
+              <span>Launch Readiness Lab</span>
+            </a>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-4 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-shield-check text-info fs-5"></i>
+              <span class="small text-secondary-custom">100% Ethical &amp; Zero Ghostwriting</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-globe2 text-info fs-5"></i>
+              <span class="small text-secondary-custom">Scholars in 18+ Countries</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-mortarboard text-info fs-5"></i>
+              <span class="small text-secondary-custom">PhD &amp; Postdoc Mentors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Research Stage Command Console -->
+        <div class="col-lg-6">
+          <div class="hero-console">
+            <div class="console-header">
+              <div class="console-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="font-mono-tech small text-secondary-custom">scholarly_os // doctoral-pipeline.v2</span>
+              <span class="badge rounded-pill text-bg-dark border border-info-subtle font-mono-tech text-info">Interactive</span>
+            </div>
+
+            <div class="p-4">
+              <p class="font-mono-tech small text-secondary-custom mb-3">
+                &gt; Select your current milestone to inspect your coaching &amp; AI protocol:
+              </p>
+
+              <div class="row g-2 mb-3" role="tablist" aria-label="Research Stage Explorer">
+                <div class="col-6">
+                  <button class="stage-pill active" type="button" data-stage="proposal">
+                    <span class="font-mono-tech d-block text-info" style="font-size: 0.72rem;">STAGE 01</span>
+                    <strong class="d-block">Topic &amp; Proposal</strong>
+                  </button>
+                </div>
+                <div class="col-6">
+                  <button class="stage-pill" type="button" data-stage="literature">
+                    <span class="font-mono-tech d-block text-info" style="font-size: 0.72rem;">STAGE 02</span>
+                    <strong class="d-block">Literature Synthesis</strong>
+                  </button>
+                </div>
+                <div class="col-6">
+                  <button class="stage-pill" type="button" data-stage="methodology">
+                    <span class="font-mono-tech d-block text-info" style="font-size: 0.72rem;">STAGE 03</span>
+                    <strong class="d-block">Methodology &amp; Data</strong>
+                  </button>
+                </div>
+                <div class="col-6">
+                  <button class="stage-pill" type="button" data-stage="publication">
+                    <span class="font-mono-tech d-block text-info" style="font-size: 0.72rem;">STAGE 04</span>
+                    <strong class="d-block">Editing &amp; Defense</strong>
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-output-box" id="stageConsoleOutput" aria-live="polite">
+                <!-- Populated dynamically by js/main.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Impact Metrics Strip -->
+  <section class="py-4 border-top border-bottom" style="border-color: var(--border-subtle) !important; background: var(--bg-secondary);">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="metric-tile">
+            <div class="metric-value text-gradient" data-count="1400" data-suffix="+">0</div>
+            <div class="small text-secondary-custom mt-1">Scholars Mentored Globally</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="metric-tile">
+            <div class="metric-value text-gradient" data-count="620" data-suffix="+">0</div>
+            <div class="small text-secondary-custom mt-1">Theses &amp; Manuscripts Critiqued</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="metric-tile">
+            <div class="metric-value text-gradient" data-count="96" data-suffix="%">0</div>
+            <div class="small text-secondary-custom mt-1">Milestone Completion Rate</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="metric-tile">
+            <div class="metric-value text-gradient" data-count="18" data-suffix="+">0</div>
+            <div class="small text-secondary-custom mt-1">Countries &amp; University Systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Catalog -->
+  <section id="services" class="section-pad">
+    <div class="container">
+      <div class="row align-items-end mb-5 g-3">
+        <div class="col-lg-7">
+          <span class="eyebrow-pill mb-2"><i class="bi bi-grid-1x2"></i> Core Capabilities</span>
+          <h2 class="display-6 fw-bold mb-2">Comprehensive Research &amp; Doctoral Services</h2>
+          <p class="text-secondary-custom mb-0">
+            Structured around the real bottlenecks of doctoral and graduate research—filter by need or inspect full deliverables.
+          </p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2" id="serviceFilters" role="group" aria-label="Filter Services">
+          <button class="filter-btn active" type="button" data-filter="all">All Services</button>
+          <button class="filter-btn" type="button" data-filter="coaching">Coaching</button>
+          <button class="filter-btn" type="button" data-filter="editing">Editing</button>
+          <button class="filter-btn" type="button" data-filter="ai">AI &amp; Tools</button>
+          <button class="filter-btn" type="button" data-filter="publication">Publication</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="servicesGrid">
+        <!-- Service 1 -->
+        <div class="col-md-6 col-lg-4 service-item reveal" data-category="coaching">
+          <article class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-badge"><i class="bi bi-compass"></i></div>
+              <span class="badge rounded-pill border border-info-subtle text-info font-mono-tech">1-on-1</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">PhD &amp; Dissertation Coaching</h3>
+            <p class="text-secondary-custom small flex-grow-1">
+              Personalized milestone roadmaps, weekly accountability sprints, and strategy sessions to shatter writer&rsquo;s block and align with advisor expectations.
+            </p>
+            <ul class="list-unstyled small text-secondary-custom mb-4">
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Topic narrowing &amp; gap validation</li>
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Chapter-by-chapter pacing plans</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Viva &amp; committee defense rehearsals</li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto">
+              <button class="btn btn-tech-outline btn-sm flex-grow-1 service-detail-btn" type="button" data-service-id="coaching">Inspect Scope</button>
+              <a href="#contact" class="btn btn-tech-primary btn-sm prefill-service-btn" data-service-name="PhD & Dissertation Coaching">Select</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="col-md-6 col-lg-4 service-item reveal" data-category="editing">
+          <article class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-badge ivory"><i class="bi bi-file-earmark-check"></i></div>
+              <span class="badge rounded-pill border border-primary-subtle text-info font-mono-tech">PhD Editors</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Scholarly Editing &amp; Critique</h3>
+            <p class="text-secondary-custom small flex-grow-1">
+              Line-by-line academic editing and structural critique by doctorate-holding reviewers across theses, journal papers, grant proposals, and lab reports.
+            </p>
+            <ul class="list-unstyled small text-secondary-custom mb-4">
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Argument coherence &amp; academic tone</li>
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>APA / IEEE / Chicago / Harvard styling</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Annotated feedback + tracked changes</li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto">
+              <button class="btn btn-tech-outline btn-sm flex-grow-1 service-detail-btn" type="button" data-service-id="editing">Inspect Scope</button>
+              <a href="#contact" class="btn btn-tech-primary btn-sm prefill-service-btn" data-service-name="Scholarly Editing & Critique">Select</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-md-6 col-lg-4 service-item reveal" data-category="ai">
+          <article class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-badge teal"><i class="bi bi-cpu"></i></div>
+              <span class="badge rounded-pill border border-success-subtle text-success font-mono-tech">Ethical AI</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">AI-Assisted Research Workflows</h3>
+            <p class="text-secondary-custom small flex-grow-1">
+              Master ethical AI tools for rapid literature mapping, citation triaging, and synthesis pipelines without triggering integrity flags or hallucinations.
+            </p>
+            <ul class="list-unstyled small text-secondary-custom mb-4">
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>S.C.O.P.E. Research Mapping engine</li>
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Zotero + Semantic Scholar automation</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Prompt auditing &amp; disclosure ethics</li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto">
+              <button class="btn btn-tech-outline btn-sm flex-grow-1 service-detail-btn" type="button" data-service-id="ai">Inspect Scope</button>
+              <a href="#contact" class="btn btn-tech-primary btn-sm prefill-service-btn" data-service-name="AI-Assisted Research Workflows">Select</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-md-6 col-lg-4 service-item reveal" data-category="coaching">
+          <article class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-badge"><i class="bi bi-diagram-3"></i></div>
+              <span class="badge rounded-pill border border-warning-subtle text-warning font-mono-tech">Design Lab</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Proposal &amp; Methodology Architecture</h3>
+            <p class="text-secondary-custom small flex-grow-1">
+              Build defensible research questions, conceptual frameworks, and quantitative, qualitative, or mixed-methods architectures built for committee approval.
+            </p>
+            <ul class="list-unstyled small text-secondary-custom mb-4">
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Research gap &amp; variable alignment</li>
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Sampling, instruments &amp; IRB readiness</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Statistical &amp; coding plan mentorship</li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto">
+              <button class="btn btn-tech-outline btn-sm flex-grow-1 service-detail-btn" type="button" data-service-id="methodology">Inspect Scope</button>
+              <a href="#contact" class="btn btn-tech-primary btn-sm prefill-service-btn" data-service-name="Proposal & Methodology Architecture">Select</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="col-md-6 col-lg-4 service-item reveal" data-category="publication">
+          <article class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-badge"><i class="bi bi-journal-richtext"></i></div>
+              <span class="badge rounded-pill border border-info-subtle text-info font-mono-tech">Scopus / SCI</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Journal Publication Acceleration</h3>
+            <p class="text-secondary-custom small flex-grow-1">
+              End-to-end manuscript positioning for peer-reviewed journals: target journal matching, formatting compliance, cover letters, and reviewer rebuttal strategy.
+            </p>
+            <ul class="list-unstyled small text-secondary-custom mb-4">
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Journal scope &amp; quartile benchmarking</li>
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Pre-submission peer-review simulation</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Point-by-point R&amp;R response matrix</li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto">
+              <button class="btn btn-tech-outline btn-sm flex-grow-1 service-detail-btn" type="button" data-service-id="publication">Inspect Scope</button>
+              <a href="#contact" class="btn btn-tech-primary btn-sm prefill-service-btn" data-service-name="Journal Publication Acceleration">Select</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="col-md-6 col-lg-4 service-item reveal" data-category="ai editing">
+          <article class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="icon-badge ivory"><i class="bi bi-layers"></i></div>
+              <span class="badge rounded-pill border border-primary-subtle text-info font-mono-tech">Toolkits</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">University Projects &amp; Smart Templates</h3>
+            <p class="text-secondary-custom small flex-grow-1">
+              Ethical conceptual guidance for graduate assignments alongside modular Word, LaTeX, and Notion thesis templates engineered to save weeks of setup.
+            </p>
+            <ul class="list-unstyled small text-secondary-custom mb-4">
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Concept clarification &amp; structural rubrics</li>
+              <li class="mb-1"><i class="bi bi-check2-circle text-info me-2"></i>Ready-to-write dissertation blueprints</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Literature matrix &amp; tracker dashboards</li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto">
+              <button class="btn btn-tech-outline btn-sm flex-grow-1 service-detail-btn" type="button" data-service-id="templates">Inspect Scope</button>
+              <a href="#contact" class="btn btn-tech-primary btn-sm prefill-service-btn" data-service-name="University Projects & Smart Templates">Select</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S.C.O.P.E. Ethical AI Research Framework -->
+  <section id="framework" class="section-pad section-alt">
+    <div class="container">
+      <div class="row justify-content-between align-items-end mb-5 g-3">
+        <div class="col-lg-7">
+          <span class="eyebrow-pill mb-2"><i class="bi bi-braces-asterisk"></i> Proprietary Methodology</span>
+          <h2 class="display-6 fw-bold mb-2">The S.C.O.P.E. Research Mapping Engine</h2>
+          <p class="text-secondary-custom mb-0">
+            Inspired by structured research mapping systems, our 5-phase workflow pairs human scholarly judgment with audited AI tools so you move 3&times; faster while staying 100% original.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <span class="font-mono-tech small text-info">Human-in-the-Loop &bull; Zero Fabrication</span>
+        </div>
+      </div>
+
+      <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-5">
+        <div class="col reveal">
+          <div class="scope-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="scope-letter">S</span>
+              <span class="font-mono-tech small text-muted-custom">01</span>
+            </div>
+            <h3 class="h6 fw-bold">Synthesize Landscape</h3>
+            <p class="small text-secondary-custom mb-0">
+              Map seminal papers and citation clusters using semantic search engines to surface white-space research gaps.
+            </p>
+          </div>
+        </div>
+
+        <div class="col reveal">
+          <div class="scope-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="scope-letter">C</span>
+              <span class="font-mono-tech small text-muted-custom">02</span>
+            </div>
+            <h3 class="h6 fw-bold">Calibrate Questions</h3>
+            <p class="small text-secondary-custom mb-0">
+              Stress-test problem statements, hypotheses, and theoretical lenses against supervisor &amp; journal criteria.
+            </p>
+          </div>
+        </div>
+
+        <div class="col reveal">
+          <div class="scope-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="scope-letter">O</span>
+              <span class="font-mono-tech small text-muted-custom">03</span>
+            </div>
+            <h3 class="h6 fw-bold">Orchestrate Evidence</h3>
+            <p class="small text-secondary-custom mb-0">
+              Structure Zotero libraries, extraction matrices, and coding schemes with verified primary-source citations.
+            </p>
+          </div>
+        </div>
+
+        <div class="col reveal">
+          <div class="scope-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="scope-letter">P</span>
+              <span class="font-mono-tech small text-muted-custom">04</span>
+            </div>
+            <h3 class="h6 fw-bold">Polish Argument</h3>
+            <p class="small text-secondary-custom mb-0">
+              Apply PhD-level structural editing for flow, methodological rigor, clarity, and institutional style compliance.
+            </p>
+          </div>
+        </div>
+
+        <div class="col reveal">
+          <div class="scope-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="scope-letter">E</span>
+              <span class="font-mono-tech small text-muted-custom">05</span>
+            </div>
+            <h3 class="h6 fw-bold">Elevate &amp; Defend</h3>
+            <p class="small text-secondary-custom mb-0">
+              Prepare journal submissions, reviewer rebuttals, and mock oral defense Q&amp;As with confidence.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Integrity Charter -->
+      <div class="integrity-banner p-4 p-lg-5 mt-5 reveal">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="d-flex align-items-center gap-2 text-success font-mono-tech small text-uppercase mb-2">
+              <i class="bi bi-shield-lock-fill"></i>
+              <span>Scholarly Coach Academic Integrity Charter</span>
+            </div>
+            <h3 class="h4 fw-bold mb-2">Coaching &amp; Skill Empowerment &mdash; Never Ghostwriting</h3>
+            <p class="text-secondary-custom mb-0">
+              Every coaching session, AI workflow, editing review, and template is designed strictly for conceptual clarity, structural optimization, and research skill mastery. You retain 100% authorship and comply fully with university ethics policies.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="#contact" class="btn btn-tech-outline">
+              <i class="bi bi-file-text me-2"></i>Discuss Your Milestone
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Research Readiness Lab -->
+  <section id="diagnostic" class="section-pad">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="eyebrow-pill mb-2"><i class="bi bi-sliders"></i> Interactive Diagnostic</span>
+        <h2 class="display-6 fw-bold mb-2">Dissertation Readiness &amp; Roadmap Lab</h2>
+        <p class="text-secondary-custom">
+          Configure your profile below to generate a customized coaching blueprint—then push it directly into your Contact Us inquiry in one click.
+        </p>
+      </div>
+
+      <div class="diagnostic-shell p-4 p-lg-5 reveal">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <h3 class="h5 fw-bold mb-3">1. Configure Your Research Profile</h3>
+
+            <div class="mb-3">
+              <label for="diagLevel" class="form-label small fw-semibold">Academic Track</label>
+              <select id="diagLevel" class="form-select form-select-tech">
+                <option value="phd">PhD / Doctoral Candidate</option>
+                <option value="dba">DBA / Executive Doctorate</option>
+                <option value="masters">Master&rsquo;s Thesis Researcher</option>
+                <option value="faculty">Faculty / Postdoc Publishing</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="diagBottleneck" class="form-label small fw-semibold">Primary Bottleneck</label>
+              <select id="diagBottleneck" class="form-select form-select-tech">
+                <option value="topic">Topic Selection &amp; Research Gap</option>
+                <option value="lit">Overwhelmed by Literature Review</option>
+                <option value="method">Methodology &amp; Data Design</option>
+                <option value="writing">Writer&rsquo;s Block &amp; Draft Structure</option>
+                <option value="publish">Journal Rejection / Reviewer Feedback</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="diagUrgency" class="form-label small fw-semibold">Target Milestone Window</label>
+              <select id="diagUrgency" class="form-select form-select-tech">
+                <option value="sprint">Urgent Sprint (2&ndash;4 Weeks)</option>
+                <option value="quarter">Quarter Roadmap (1&ndash;3 Months)</option>
+                <option value="full">Comprehensive Journey (6+ Months)</option>
+              </select>
+            </div>
+
+            <button id="syncRoadmapBtn" type="button" class="btn btn-tech-primary w-100 mt-2">
+              <i class="bi bi-send-check me-2"></i>Send This Roadmap to Contact Form
+            </button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="stage-output-box h-100 d-flex flex-column justify-content-between" id="diagnosticResult">
+              <!-- Dynamically rendered by js/main.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses, Digital Toolkits & Mentor Spotlight -->
+  <section id="toolkits" class="section-pad section-alt">
+    <div class="container">
+      <div class="row align-items-end mb-5 g-3">
+        <div class="col-lg-7">
+          <span class="eyebrow-pill mb-2"><i class="bi bi-box-seam"></i> Self-Paced &amp; Templates</span>
+          <h2 class="display-6 fw-bold mb-2">Smart Toolkits &amp; AI Research Courses</h2>
+          <p class="text-secondary-custom mb-0">
+            Digital accelerators engineered for busy scholars who want proven structures on demand.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-4 reveal">
+          <div class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge text-bg-dark border border-info-subtle text-info font-mono-tech">COURSE</span>
+              <span class="font-mono-tech small text-secondary-custom">6 Modules &bull; Self-Paced</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Ethical AI for Literature Reviews</h3>
+            <p class="small text-secondary-custom flex-grow-1">
+              Learn reproducible prompt workflows, gap-matrix construction, and citation verification protocols using modern AI research assistants.
+            </p>
+            <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--border-subtle) !important;">
+              <span class="fw-bold text-info font-mono-tech">1-Year Access</span>
+              <a href="#contact" class="btn btn-tech-outline btn-sm prefill-service-btn" data-service-name="Course: Ethical AI for Literature Reviews">Request Syllabus</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal">
+          <div class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge text-bg-dark border border-primary-subtle text-info font-mono-tech">TEMPLATE KIT</span>
+              <span class="font-mono-tech small text-secondary-custom">Word + LaTeX + Notion</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Complete Thesis Architecture Kit</h3>
+            <p class="small text-secondary-custom flex-grow-1">
+              Pre-formatted 5-chapter dissertation scaffolds, automated TOC/figure styles, synthesis spreadsheets, and defense slide decks.
+            </p>
+            <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--border-subtle) !important;">
+              <span class="fw-bold text-info font-mono-tech">Instant Download</span>
+              <a href="#contact" class="btn btn-tech-outline btn-sm prefill-service-btn" data-service-name="Toolkit: Complete Thesis Architecture Kit">Get Access Info</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 reveal">
+          <div class="glass-card p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge text-bg-dark border border-success-subtle text-success font-mono-tech">MASTERCLASS</span>
+              <span class="font-mono-tech small text-secondary-custom">Live + Recorded</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Zero-to-Published Journal Lab</h3>
+            <p class="small text-secondary-custom flex-grow-1">
+              Transform a raw thesis chapter into a submission-ready Q1/Q2 journal manuscript with reviewer-proof methods and crisp academic prose.
+            </p>
+            <div class="pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: var(--border-subtle) !important;">
+              <span class="fw-bold text-info font-mono-tech">Cohort + Replay</span>
+              <a href="#contact" class="btn btn-tech-outline btn-sm prefill-service-btn" data-service-name="Masterclass: Zero-to-Published Journal Lab">Reserve Seat</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advisory & Testimonials -->
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5 reveal">
+          <div class="glass-card p-4 p-lg-5 d-flex flex-column justify-content-center">
+            <span class="eyebrow-pill mb-3 align-self-start"><i class="bi bi-award"></i> Academic Leadership</span>
+            <h3 class="h4 fw-bold mb-2">Mentored by Published PhDs &amp; Former Faculty</h3>
+            <p class="text-secondary-custom small mb-3">
+              Our coaching team brings first-hand experience as doctoral advisors, peer reviewers, and interdisciplinary researchers across STEM, Business/DBA, Social Sciences, and Healthcare.
+            </p>
+            <div class="row g-2 font-mono-tech small">
+              <div class="col-6"><div class="p-2 rounded border" style="border-color: var(--border-subtle) !important;">PhD &amp; Postdoc Editors</div></div>
+              <div class="col-6"><div class="p-2 rounded border" style="border-color: var(--border-subtle) !important;">IRB &amp; Ethics Fluency</div></div>
+              <div class="col-6"><div class="p-2 rounded border" style="border-color: var(--border-subtle) !important;">APA / IEEE / LaTeX</div></div>
+              <div class="col-6"><div class="p-2 rounded border" style="border-color: var(--border-subtle) !important;">Global Timezones</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="row g-4 h-100">
+            <div class="col-md-6 reveal">
+              <div class="glass-card quote-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="text-warning mb-2" aria-label="5 out of 5 stars">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="small text-secondary-custom">
+                    &ldquo;I was stuck on Chapter 2 for eight months. The S.C.O.P.E. literature workflow and weekly coaching calls helped me synthesize 95 papers cleanly and pass my proposal defense on the first attempt.&rdquo;
+                  </p>
+                </div>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                  <div class="quote-avatar">AR</div>
+                  <div>
+                    <div class="fw-bold small">Ananya R.</div>
+                    <div class="text-muted-custom" style="font-size: 0.78rem;">PhD Candidate, Management (UK)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 reveal">
+              <div class="glass-card quote-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="text-warning mb-2" aria-label="5 out of 5 stars">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                  <p class="small text-secondary-custom">
+                    &ldquo;Their scholarly critique caught structural flaws in my methodology before my committee ever saw them. The editing notes were razor-sharp, ethical, and immediately actionable.&rdquo;
+                  </p>
+                </div>
+                <div class="d-flex align-items-center gap-3 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                  <div class="quote-avatar">MK</div>
+                  <div>
+                    <div class="fw-bold small">Marcus K.</div>
+                    <div class="text-muted-custom" style="font-size: 0.78rem;">DBA Scholar, FinTech (UAE)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-8 text-center">
+          <span class="eyebrow-pill mb-2"><i class="bi bi-question-circle"></i> Clarity &amp; Policies</span>
+          <h2 class="display-6 fw-bold mb-2">Frequently Asked Questions</h2>
+          <p class="text-secondary-custom mb-4">
+            Transparent answers on academic integrity, scheduling, digital products, and coaching formats.
+          </p>
+          <div class="input-group mx-auto" style="max-width: 480px;">
+            <span class="input-group-text form-control-tech border-end-0"><i class="bi bi-search text-info"></i></span>
+            <input id="faqSearch" type="search" class="form-control form-control-tech border-start-0" placeholder="Search FAQ (e.g., AI, refund, ghostwriting, timeline)..." aria-label="Search FAQs" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="accordion accordion-tech" id="faqAccordion">
+            <div class="accordion-item faq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                  Does Scholarly Coach write theses or assignments on my behalf?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No. We strictly uphold academic integrity. We do not ghostwrite dissertations, essays, or university submissions. Instead, our PhD mentors provide structural coaching, concept clarification, methodological critique, editing feedback, and ethical AI training so you produce original, defensible scholarship.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item faq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                  How do your AI-assisted research workflows avoid plagiarism or detection issues?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  We teach researchers to use AI strictly as an analytical and organizational assistant—never as a text generator. Our S.C.O.P.E. framework focuses on literature discovery, concept mapping, coding structure, and critical auditing, always grounded in peer-reviewed primary sources you verify yourself.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item faq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                  What types of documents do you edit and review?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Our doctorate-holding editors review PhD/DBA dissertations, master&rsquo;s theses, journal manuscripts, research &amp; grant proposals, IRB submissions, lab reports, and academic conference papers—focusing on clarity, logical flow, academic tone, and formatting standards (APA, IEEE, Chicago, Harvard, MLA).
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item faq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                  What is your rescheduling and refund policy for consultations and digital kits?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  1-on-1 strategy consultations may be rescheduled or refunded if requested at least 24 hours before the booked slot. Self-paced digital templates and instant-access course modules are non-refundable once accessed or downloaded.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item faq-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                  Do you work with international universities across different timezones?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Yes. We support scholars across India, the UK, Europe, the UAE, the US, Canada, Australia, and Southeast Asia, adapting seamlessly to your university&rsquo;s specific dissertation manual and citation guidelines.
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="faqEmptyMsg" class="text-center text-secondary-custom small mt-3 d-none">
+            No FAQ entries matched your search. Feel free to ask your question in the Contact Us form below!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us Section -->
+  <section id="contact" class="section-pad section-alt">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <!-- Contact Info Column -->
+        <div class="col-lg-5 reveal">
+          <span class="eyebrow-pill mb-2"><i class="bi bi-chat-square-dots"></i> Contact Us</span>
+          <h2 class="display-6 fw-bold mb-3">Start Your Scholarly Upgrade</h2>
+          <p class="text-secondary-custom mb-4">
+            Tell us your research stage, target deadline, and bottleneck. A PhD-qualified advisor will respond within 24 business hours with a tailored plan.
+          </p>
+
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="glass-card p-3 d-flex align-items-center gap-3">
+              <div class="icon-badge flex-shrink-0"><i class="bi bi-envelope-at"></i></div>
+              <div>
+                <div class="small text-muted-custom font-mono-tech">ADVISORY &amp; SUPPORT</div>
+                <a href="mailto:contact@scholarlycoach.com" class="fw-semibold text-decoration-none text-info">hello@scholarlycoach.com</a>
+              </div>
+            </div>
+
+            <div class="glass-card p-3 d-flex align-items-center gap-3">
+              <div class="icon-badge ivory flex-shrink-0"><i class="bi bi-telephone"></i></div>
+              <div>
+                <div class="small text-muted-custom font-mono-tech">DIRECT CONSULTATION DESK</div>
+                <span class="fw-semibold">+91 99633 10199 &bull; Mon&ndash;Sat (IST / GMT Friendly)</span>
+              </div>
+            </div>
+
+            <div class="glass-card p-3 d-flex align-items-center gap-3">
+              <div class="icon-badge teal flex-shrink-0"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div class="small text-muted-custom font-mono-tech">GLOBAL OPERATIONS HUB</div>
+                <span class="fw-semibold">Academic Innovation Hub, Bengaluru &amp; Remote Worldwide</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-4 border font-mono-tech small text-secondary-custom" style="border-color: var(--border-subtle) !important;">
+            <i class="bi bi-lock-fill text-success me-2"></i>All manuscripts, research topics, and consultation details are treated under strict non-disclosure confidentiality.
+          </div>
+        </div>
+
+        <!-- Contact Form Column -->
+        <div class="col-lg-7 reveal">
+          <div class="glass-card p-4 p-lg-5">
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="fullName" class="form-label small fw-semibold">Full Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control form-control-tech" id="fullName" name="fullName" placeholder="Dr. / Ms. / Mr. Full Name" required minlength="2" />
+                  <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="emailAddress" class="form-label small fw-semibold">Email Address <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control form-control-tech" id="emailAddress" name="emailAddress" placeholder="you@university.edu" required />
+                  <div class="invalid-feedback">Please provide a valid email address.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="academicLevel" class="form-label small fw-semibold">Current Role / Degree <span class="text-danger">*</span></label>
+                  <select class="form-select form-select-tech" id="academicLevel" name="academicLevel" required>
+                    <option value="" selected disabled>Choose your track...</option>
+                    <option value="PhD / Doctoral Candidate">PhD / Doctoral Candidate</option>
+                    <option value="DBA / Executive Doctorate">DBA / Executive Doctorate</option>
+                    <option value="Master's Student">Master&rsquo;s Student</option>
+                    <option value="Faculty / Postdoc">Faculty / Postdoc Researcher</option>
+                    <option value="Industry Researcher">Industry / Independent Researcher</option>
+                  </select>
+                  <div class="invalid-feedback">Please select your academic level.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="serviceSelect" class="form-label small fw-semibold">Service Needed <span class="text-danger">*</span></label>
+                  <select class="form-select form-select-tech" id="serviceSelect" name="serviceSelect" required>
+                    <option value="" selected disabled>Select a service...</option>
+                    <option value="PhD & Dissertation Coaching">PhD &amp; Dissertation Coaching</option>
+                    <option value="Scholarly Editing & Critique">Scholarly Editing &amp; Critique</option>
+                    <option value="AI-Assisted Research Workflows">AI-Assisted Research Workflows</option>
+                    <option value="Proposal & Methodology Architecture">Proposal &amp; Methodology Architecture</option>
+                    <option value="Journal Publication Acceleration">Journal Publication Acceleration</option>
+                    <option value="University Projects & Smart Templates">University Projects &amp; Smart Templates</option>
+                    <option value="Course: Ethical AI for Literature Reviews">Course: Ethical AI for Literature Reviews</option>
+                    <option value="Toolkit: Complete Thesis Architecture Kit">Toolkit: Complete Thesis Architecture Kit</option>
+                    <option value="Masterclass: Zero-to-Published Journal Lab">Masterclass: Zero-to-Published Journal Lab</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose a service category.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="discipline" class="form-label small fw-semibold">Research Discipline</label>
+                  <input type="text" class="form-control form-control-tech" id="discipline" name="discipline" placeholder="e.g., AI &amp; CS, Management, Public Health" />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="timeline" class="form-label small fw-semibold">Target Deadline / Urgency</label>
+                  <select class="form-select form-select-tech" id="timeline" name="timeline">
+                    <option value="Flexible / Exploring">Flexible / Exploring</option>
+                    <option value="Within 2-4 Weeks (Urgent)">Within 2&ndash;4 Weeks (Urgent)</option>
+                    <option value="1-3 Months">1&ndash;3 Months</option>
+                    <option value="6+ Months (Full PhD Support)">6+ Months (Full PhD Support)</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="projectBrief" class="form-label small fw-semibold">Research Context &amp; Goals <span class="text-danger">*</span></label>
+                  <textarea class="form-control form-control-tech" id="projectBrief" name="projectBrief" rows="4" placeholder="Share your current chapter/milestone, approximate word count (if editing), or specific questions..." required minlength="15"></textarea>
+                  <div class="invalid-feedback">Please describe your goals in at least 15 characters.</div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="ethicsConsent" required />
+                    <label class="form-check-label small text-secondary-custom" for="ethicsConsent">
+                      I understand that Scholarly Coach provides ethical coaching, editing, and conceptual guidance (no ghostwriting) and agree to confidential handling of my inquiry. <span class="text-danger">*</span>
+                    </label>
+                    <div class="invalid-feedback">Please acknowledge our ethical coaching policy before submitting.</div>
+                  </div>
+                </div>
+
+                <div class="col-12 pt-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                  <button type="submit" class="btn btn-tech-primary px-4 py-2 d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-send"></i>
+                    <span>Submit Inquiry</span>
+                  </button>
+                  <span class="small font-mono-tech text-muted-custom">Avg. response: &lt; 24 hrs</span>
+                </div>
+              </div>
+            </form>
+
+            <!-- Confirmation Panel (Shown after submission) -->
+            <div id="contactReceipt" class="d-none mt-4 p-4 rounded-4 border border-success-subtle" style="background: rgba(16, 185, 129, 0.08);" aria-live="polite">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                <div class="d-flex align-items-center gap-2 text-success fw-bold">
+                  <i class="bi bi-check-circle-fill fs-5"></i>
+                  <span>Inquiry Logged Successfully</span>
+                </div>
+                <span class="badge text-bg-dark border border-success-subtle font-mono-tech text-success" id="receiptRefId">REF-SC-0000</span>
+              </div>
+              <p class="small text-secondary-custom mb-3" id="receiptSummary"></p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="copyReceiptBtn" class="btn btn-tech-outline btn-sm">
+                  <i class="bi bi-clipboard me-1"></i>Copy Summary
+                </button>
+                <a id="mailtoFallbackBtn" href="#" class="btn btn-tech-primary btn-sm">
+                  <i class="bi bi-envelope me-1"></i>Open in Email App
+                </a>
+                <button type="button" id="resetContactBtn" class="btn btn-link btn-sm text-secondary-custom text-decoration-none">
+                  Submit Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom" style="border-color: var(--border-subtle) !important;">
+        <div class="col-lg-4">
+          <div class="brand-lockup mb-3">
+            <img src="assets/sc-monogram.svg" alt="Scholarly Coach interlocking monogram" width="28" height="36" />
+            <span class="brand-divider" aria-hidden="true"></span>
+            <div>
+              <span class="brand-wordmark">Scholarly Coach</span>
+              <span class="brand-sub">Intelligent Research &amp; Impactful Publishing</span>
+            </div>
+          </div>
+          <p class="small text-secondary-custom mb-3">
+            Modern doctoral mentorship, scholarly editing, and ethical AI research workflows engineered for ambitious scholars worldwide.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#contact" class="theme-toggle-btn text-decoration-none" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#contact" class="theme-toggle-btn text-decoration-none" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="mailto:hello@scholarlycoach.com" class="theme-toggle-btn text-decoration-none" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 fw-bold mb-3">Services</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a class="footer-link" href="#services">PhD Coaching</a></li>
+            <li><a class="footer-link" href="#services">Scholarly Editing</a></li>
+            <li><a class="footer-link" href="#services">AI Research Workflows</a></li>
+            <li><a class="footer-link" href="#services">Journal Publication</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 fw-bold mb-3">Platform</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a class="footer-link" href="#framework">S.C.O.P.E. Engine</a></li>
+            <li><a class="footer-link" href="#diagnostic">Readiness Lab</a></li>
+            <li><a class="footer-link" href="#toolkits">Courses &amp; Templates</a></li>
+            <li><a class="footer-link" href="#faq">Integrity &amp; Policies</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h4 class="h6 fw-bold mb-3">Ethical Commitment</h4>
+          <p class="small text-secondary-custom mb-0">
+            All coaching, templates, and AI training tools are strictly for skill enhancement, structural clarity, and academic guidance—never direct institutional submission.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted-custom">
+        <span>&copy; <span id="currentYear"></span> Scholarly Coach. All rights reserved.</span>
+        <span class="font-mono-tech">Built for Ethical Research &amp; Doctoral Excellence</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Detail Modal -->
+  <div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-labelledby="serviceModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-content-tech">
+        <div class="modal-header modal-header-tech">
+          <div>
+            <span class="font-mono-tech small text-info text-uppercase" id="serviceModalTag">Deliverables</span>
+            <h3 class="modal-title h4 fw-bold" id="serviceModalTitle">Service Details</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-tech" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="serviceModalBody">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="modal-footer modal-footer-tech">
+          <button type="button" class="btn btn-tech-outline btn-sm" data-bs-dismiss="modal">Close</button>
+          <a href="#contact" id="modalSelectServiceBtn" class="btn btn-tech-primary btn-sm" data-bs-dismiss="modal">
+            Request This Service <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Custom JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
