@@ -641,7 +641,7 @@ function initContactForm() {
     if (mailtoBtn) {
       const subject = encodeURIComponent(`[${refId}] ${data.service} Inquiry — ${data.name}`);
       const body = encodeURIComponent(formattedSummary);
-      mailtoBtn.href = `mailto:contact@scholarlycoach.com?subject=${subject}&body=${body}`;
+      mailtoBtn.href = `mailto:contact@scholarlycoach.in?subject=${subject}&body=${body}`;
     }
 
     form.classList.add('d-none');
